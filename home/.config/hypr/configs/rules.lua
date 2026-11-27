@@ -239,3 +239,28 @@ hl.window_rule({
     },
     no_focus = true,
 })
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- LAYER RULES (Frosted Glass / Blur su Waybar, Rofi e Mako)
+-- ════════════════════════════════════════════════════════════════════════════
+
+hl.layer_rule({
+    name         = "topbar-blur",
+    match        = { namespace = "^topbar$" },
+    blur         = true,
+    ignore_alpha = 0.5,
+})
+
+hl.layer_rule({
+    name         = "rofi-blur",
+    match        = { namespace = "^rofi$" },
+    blur         = true,
+    ignore_alpha = 0.5,
+})
+
+hl.layer_rule({
+    name         = "mako-blur",
+    match        = { namespace = "^notifications$" },
+    blur         = true,
+    ignore_alpha = 0.5,
+})

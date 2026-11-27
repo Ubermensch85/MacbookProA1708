@@ -1,0 +1,12 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux
+Target = linux-headers
+Target = dkms
+
+[Action]
+Description = Verifica moduli DKMS critici MacBook Pro A1708 (audio/SMC/webcam)...
+When = PostTransaction
+Exec = /usr/local/bin/verify-macbook-dkms.sh

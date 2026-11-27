@@ -2,12 +2,13 @@
 -- MacBookPro14,1 — Hyprland 0.55
 
 -- ── Variabili d'ambiente ─────────────────────────────────────────────────────
-hl.env("LIBVA_DRIVER_NAME",  "iHD")
-hl.env("MOZ_ENABLE_WAYLAND", "1")
-hl.env("XCURSOR_THEME",      "Bibata-Original-Classic")
-hl.env("XCURSOR_SIZE",       "24")
-hl.env("HYPRCURSOR_THEME",   "Bibata-Original-Classic")
-hl.env("HYPRCURSOR_SIZE",    "24")
+hl.env("LIBVA_DRIVER_NAME",             "iHD")
+hl.env("MOZ_ENABLE_WAYLAND",            "1")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT",  "auto")
+hl.env("XCURSOR_THEME",                 "Bibata-Original-Classic")
+hl.env("XCURSOR_SIZE",                  "24")
+hl.env("HYPRCURSOR_THEME",              "Bibata-Original-Classic")
+hl.env("HYPRCURSOR_SIZE",               "24")
 
 -- ── Autostart ────────────────────────────────────────────────────────────────
 hl.on("hyprland.start", function()
@@ -15,17 +16,18 @@ hl.on("hyprland.start", function()
     -- ── Sessione ─────────────────────────────────────────────────────────────
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("systemctl --user mask sleep.target suspend.target")
 
     -- ── Demoni di sistema ─────────────────────────────────────────────────────
     hl.exec_cmd("mako")
     hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
     hl.exec_cmd("/usr/local/bin/kbd-backlight.sh")
+    hl.exec_cmd("udiskie --no-tray")
+    hl.exec_cmd("wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
 
     -- ── wob (OSD volume/luminosità) ───────────────────────────────────────────
     hl.exec_cmd("rm -f $XDG_RUNTIME_DIR/wob.wob && mkfifo $XDG_RUNTIME_DIR/wob.wob && tail -f $XDG_RUNTIME_DIR/wob.wob | wob")
     hl.exec_cmd("~/.local/bin/brightness-monitor.sh")
-    hl.exec_cmd("~/.local/bin/lid-monitor.sh")
 
     -- ── GTK ──────────────────────────────────────────────────────────────────
     hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme Adwaita")

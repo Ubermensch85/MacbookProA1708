@@ -29,6 +29,7 @@ hl.bind(mainMod .. " + C",               hl.dsp.window.center())
 
 -- ── Applicazioni ─────────────────────────────────────────────────────────────
 hl.bind(mainMod .. " + D",               hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(mainMod .. " + V",               hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p 'Clipboard' | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + Z",               hl.dsp.exec_cmd("hyprshot -m output"))
 hl.bind(mainMod .. " + B",               hl.dsp.exec_cmd("firefox-developer-edition"))
 hl.bind(mainMod .. " + N",               hl.dsp.exec_cmd("nemo"))

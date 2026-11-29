@@ -39,6 +39,8 @@ hl.config({
     },
     misc = {
         disable_hyprland_logo = true,
+        enable_swallow        = true,
+        swallow_regex         = "^(kitty)$",
         vrr                   = 0,
     },
     render = {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Avvia la diretta streaming di Sky TG24 su mpv (via YouTube live + yt-dlp)
+# Avvia la diretta streaming di Sky TG24 su mpv (il terminale viene nascosto da Hyprland swallow)
 exec mpv \
   --title="Sky TG24 — Diretta" \
   --no-resume-playback \

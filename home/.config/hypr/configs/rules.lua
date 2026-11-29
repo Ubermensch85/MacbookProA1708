@@ -186,6 +186,12 @@ hl.window_rule({
     move  = { 1100, 48 },
 })
 
+-- ── Apostrophe (Editor Markdown) ──────────────────────────────────────────────
+hl.window_rule({
+    match   = { class = "^(org\\.gnome\\.gitlab\\.somas\\.Apostrophe)$" },
+    opacity = "1.0 override 1.0 override",
+})
+
 -- ── AnyDesk (Finestra principale) ────────────────────────────────────────────
 hl.window_rule({
     match       = { class = "^(Anydesk)$", title = "^(AnyDesk)$" },

@@ -36,6 +36,7 @@ hl.bind(mainMod .. " + N",               hl.dsp.exec_cmd("nemo"))
 hl.bind(mainMod .. " + A",               hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
 hl.bind(mainMod .. " + SHIFT + E",       hl.dsp.exec_cmd("$HOME/scripts/rofi-power.sh"))
 hl.bind(mainMod .. " + S",               hl.dsp.exec_cmd("hyprdvd --screensaver"))
+hl.bind(mainMod .. " + SHIFT + S",       hl.dsp.exec_cmd("apostrophe"))
 hl.bind(mainMod .. " + W",               hl.dsp.exec_cmd("$HOME/scripts/gammastep.sh toggle"))
 hl.bind(mainMod .. " + I",               hl.dsp.exec_cmd("~/battery_tooltip.sh"))
 

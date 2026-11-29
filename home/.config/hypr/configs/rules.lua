@@ -141,13 +141,13 @@ hl.window_rule({
 hl.window_rule({
     match  = { class = "^(fly-kitty-info)$" },
     float  = true,
-    size   = { 800, 650 },
+    size   = { 660, 360 },
     center = true,
 })
 hl.window_rule({
     match  = { class = "^(fly-kitty-info)$", initial_title = "^(fly-kitty-info)$" },
     float  = true,
-    size   = { 800, 650 },
+    size   = { 660, 360 },
     center = true,
 })
 

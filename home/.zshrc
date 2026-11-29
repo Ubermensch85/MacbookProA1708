@@ -177,7 +177,7 @@ alias vpn-status='pgrep -a openfortivpn'
 
 # TV / Streaming
 alias skytg24='bash ~/scripts/skytg24.sh'
-alias telemia='mpv --title="Telemia — Diretta" --no-resume-playback https://playerssl.telemia.tv/fileadmin/hls/TelemiaHD/telemia85_mediachunks.m3u8'
+alias telemia='bash ~/scripts/telemia.sh'
 alias fastfetch='echo "" && fastfetch --logo /home/ubermensch/Pictures/Me.jpeg \
   --logo-type kitty \
   --logo-width 25 \

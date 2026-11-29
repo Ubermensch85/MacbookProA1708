@@ -38,10 +38,11 @@ hl.config({
         split_width_multiplier = 1.5,
     },
     misc = {
-        disable_hyprland_logo = true,
-        enable_swallow        = true,
-        swallow_regex         = "^(kitty)$",
-        vrr                   = 0,
+        disable_hyprland_logo   = true,
+        enable_swallow          = true,
+        swallow_regex           = "^(kitty)$",
+        swallow_exception_regex = "^(fly-kitty)$",
+        vrr                     = 0,
     },
     render = {
         direct_scanout = 1,

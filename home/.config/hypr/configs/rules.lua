@@ -180,10 +180,11 @@ hl.window_rule({
 
 -- ── Sky TG24 & Telemia (MPV floating PIP in alto a destra) ───────────────────
 hl.window_rule({
-    match = { title = "^(Sky TG24 — Diretta|Telemia — Diretta)$" },
-    float = true,
-    size  = { 480, 270 },
-    move  = { 1100, 48 },
+    match   = { class = "^(mpv-pip)$" },
+    float   = true,
+    size    = { 480, 270 },
+    move    = { 1100, 48 },
+    opacity = "1.0 override 1.0 override",
 })
 
 -- ── Apostrophe (Editor Markdown) ──────────────────────────────────────────────

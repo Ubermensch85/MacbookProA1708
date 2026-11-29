@@ -108,7 +108,9 @@ MacbookProA1708/
 │   ├── .local/share/icc/                  # Profili colore Retina ICC
 │   └── .config/                           # Configurazioni applicazioni Wayland
 │       ├── hypr/                          # Hyprland (Lua config, binds, execs, rules)
-│       ├── waybar/                        # Barra di stato personalizzata
+│       ├── waybar/                        # Barra di stato personalizzata + arch-script.sh
+│       ├── fastfetch/                     # System info con logo kitty-icat, IP e Boot Time
+│       ├── mpv/                           # Player video con vo=gpu e decodifica VAAPI
 │       ├── rofi/                          # App launcher e power menu
 │       ├── kitty/ & foot/                 # Emulatori di terminale
 │       ├── mako/                          # Demone notifiche
@@ -147,6 +149,7 @@ L'ambiente desktop è configurato in **Lua nativo** (`~/.config/hypr/hyprland.lu
 | `SUPER + D` | Apri lanciatore applicazioni (**Rofi**) |
 | `SUPER + B` | Apri browser **Firefox Developer Edition** |
 | `SUPER + N` | Apri file manager **Nemo** |
+| `SUPER + SHIFT + S` | Apri editor Markdown **Apostrophe** (opacità 100%, `hunspell-it`/`en_us` + `pandoc-cli`) |
 | `SUPER + Q` | Chiudi finestra attiva |
 | `SUPER + O` | Modalità Finestra Fluttuante (Floating centrata 900x600) |
 | `SUPER + F` | Schermo intero (Fullscreen toggle) |
@@ -182,3 +185,5 @@ chmod +x install.sh
 - `home/battery_tooltip.sh`: Genera una notifica con salute percentuale reale della batteria calcolata rispetto al design capacity nominale, stato di carica e wattaggio istantaneo assorbito.
 - `home/scripts/set-charge-limit.sh`: Imposta manualmente o automaticamente il tetto di carica all'80% direttamente nel chip SMC.
 - `home/scripts/apply-hardware-optimizations.sh`: Riapplica in qualsiasi momento le ottimizzazioni di frequenza GPU, ASPM e parametri GRUB.
+- `home/.config/waybar/arch-script.sh` & `home/.config/fastfetch/config.jsonc`: Popup system info dall'icona Arch su Waybar (finestra floating `660×360` centrata) con `fastfetch`, immagine tramite `kitty-icat`, IP locale e Boot Time.
+- `home/scripts/skytg24.sh` & `home/scripts/telemia.sh` (alias `skytg24` / `telemia` in `.zshrc`): Dirette streaming in PIP floating `480×270` in alto a destra (`--wayland-app-id=mpv-pip`, `vo=gpu` + `hwdec=vaapi`). Su terminali floating (`fly-kitty`, escluso da `swallow_exception_regex`), la finestra di lancio viene parcheggiata temporaneamente su `special:swallow` tramite `hyprctl dispatch` Lua e ripristinata automaticamente alla chiusura di `mpv`.

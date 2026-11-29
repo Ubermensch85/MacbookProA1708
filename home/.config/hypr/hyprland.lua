@@ -41,6 +41,9 @@ hl.config({
         disable_hyprland_logo = true,
         vrr                   = 0,
     },
+    render = {
+        direct_scanout = 1,
+    },
     xwayland = {
         force_zero_scaling = true,
     },

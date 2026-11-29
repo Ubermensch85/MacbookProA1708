@@ -16,7 +16,7 @@ user_pref("image.mem.decode_bytes_at_a_time", 65536);
 
 // === WEBRENDER & ACCELERAZIONE GRAFICA 2D/3D (Intel Iris Plus 640) ===
 user_pref("gfx.webrender.all", true);
-// Evita il bug di disallineamento spazio colore su Wayland + Intel iHD
+// Evita il bug di disallineamento spazio colore (tinta rossa) su Wayland + Intel iHD
 user_pref("gfx.webrender.compositor", false);
 user_pref("gfx.webrender.compositor.force-enabled", false);
 user_pref("gfx.webrender.precache-shaders", true);
@@ -31,7 +31,6 @@ user_pref("gfx.wayland.hdr", true);
 
 // === WAYLAND / HYPRLAND NATIVO ===
 user_pref("widget.wayland.fractional-scale.enabled", true);
-user_pref("widget.wayland.fractional-scale", true);
 user_pref("widget.wayland.vsync.enabled", true);
 user_pref("widget.use-xdg-desktop-portal.file-picker", 1);
 user_pref("widget.use-xdg-desktop-portal.mime-handler", 1);
@@ -91,6 +90,7 @@ user_pref("browser.send_pings", false);
 // === TELEMETRIA & REPORTING ===
 user_pref("datareporting.policy.dataSubmissionEnabled", false);
 user_pref("datareporting.healthreport.uploadEnabled", false);
+user_pref("datareporting.usage.uploadEnabled", false);
 user_pref("toolkit.telemetry.unified", false);
 user_pref("toolkit.telemetry.enabled", false);
 user_pref("toolkit.telemetry.server", "data:,");

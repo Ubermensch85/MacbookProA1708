@@ -178,6 +178,14 @@ hl.window_rule({
     opacity = "1.0 override 1.0 override",
 })
 
+-- ── Sky TG24 & Telemia (MPV floating PIP in alto a destra) ───────────────────
+hl.window_rule({
+    match = { title = "^(Sky TG24 — Diretta|Telemia — Diretta)$" },
+    float = true,
+    size  = { 480, 270 },
+    move  = { 1100, 48 },
+})
+
 -- ── AnyDesk (Finestra principale) ────────────────────────────────────────────
 hl.window_rule({
     match       = { class = "^(Anydesk)$", title = "^(AnyDesk)$" },

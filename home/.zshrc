@@ -178,7 +178,7 @@ alias vpn-status='pgrep -a openfortivpn'
 # TV / Streaming
 alias skytg24='bash ~/scripts/skytg24.sh'
 alias telemia='bash ~/scripts/telemia.sh'
-alias fastfetch='echo "" && fastfetch --logo /home/ubermensch/Pictures/Me.jpeg \
+alias fastfetch='echo "" && fastfetch --logo /home/ubermensch/Immagini/Me.jpeg \
   --logo-type kitty \
   --logo-width 25 \
   --logo-preserve-aspect-ratio true \

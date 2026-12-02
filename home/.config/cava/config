@@ -40,19 +40,18 @@ orientation = bottom
 reverse = 0
 
 [color]
-# Tema Nord Coerente
+# Sfondo trasparente (usa il background del terminale)
+background = 'default'
+
+# Gradiente Nord + Blu Elettrico (allineato a ThinkPad X280)
 gradient = 1
 gradient_count = 6
-
-# Colori Nord (dal più scuro al più chiaro - dal basso verso l'alto)
-gradient_color_1 = '#2E3440'   # nord0 - polarnight0 (sfondo)
-gradient_color_2 = '#3B4252'   # nord1 - polarnight1
-gradient_color_3 = '#434C5E'   # nord2 - polarnight2
-gradient_color_4 = '#4C566A'   # nord3 - polarnight3
-gradient_color_5 = '#81A1C1'   # nord9 - frost2 (azzurro medio)
-gradient_color_6 = '#88C0D0'   # nord7 - frost3 (azzurro brillante)
-gradient_color_7 = '#8FBCBB'   # nord8 - frost4 (ciano/verde acqua)
-gradient_color_8 = '#D8DEE9'   # nord4 - snowstorm (bianco sporco)
+gradient_color_1 = '#4C566A'
+gradient_color_2 = '#5E81AC'
+gradient_color_3 = '#0066FF'
+gradient_color_4 = '#0088FF'
+gradient_color_5 = '#00A8FF'
+gradient_color_6 = '#00D4FF'
 
 [smoothing]
 # Integrazione per smoothing

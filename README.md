@@ -3,8 +3,9 @@
 > **Backup completo, driver personalizzati, ottimizzazioni kernel e configurazione Hyprland + Waybar su misura per Apple MacBookPro14,1.**
 
 [![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?logo=arch-linux&logoColor=white)](https://archlinux.org/)
-[![Kernel](https://img.shields.io/badge/Kernel-Linux%207.2+-brightgreen)](https://kernel.org)
-[![Hyprland](https://img.shields.io/badge/Wayland-Hyprland%200.55-00c853)](https://hyprland.org)
+[![Kernel](https://img.shields.io/badge/Kernel-Linux%207.3+-brightgreen)](https://kernel.org)
+[![Hyprland](https://img.shields.io/badge/Wayland-Hyprland%200.57-00c853)](https://hyprland.org)
+[![Scheduler](https://img.shields.io/badge/sched__ext-scx__lavd-orange)](https://github.com/sched-ext/scx)
 [![Hardware](https://img.shields.io/badge/Model-MacBookPro14%2C1%20(A1708)-lightgrey)](https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i5-2.3-13-mid-2017-two-thunderbolt-3-ports-non-touch-bar-specs.html)
 
 ---
@@ -55,25 +56,32 @@ Questo repository contiene:
 - **Automazione**: Servizio systemd `macbook-charge-limit.service` e regola udev `99-macbook-charge-limit.rules` che bloccano automaticamente la carica all'**80%** (configurabile in `/etc/tlp.conf`).
 
 ### 2. 🔊 Scheda Audio Cirrus Logic (CS8409 / CS4208)
-- **Problema**: Audio muto con i soli driver generici del kernel Linux.
-- **Soluzione**: Driver DKMS `snd_hda_macbookpro` abbinato all'opzione modprobe `options snd-hda-intel model=cs8409` (`etc/modprobe.d/alsa-base.conf`) e disattivazione del powersave audio su batteria in TLP per eliminare i fastidiosi "click" e pop sonori.
+- **Problema**: Audio muto con i soli driver generici del kernel Linux e rottura API `codec->jacktbl` su Linux 7.3+.
+- **Soluzione**: Driver DKMS `snd_hda_macbookpro` con patch Linux 7.3+ (`hardware-drivers/audio-cirrus-cs8409/fix-audio-permanent.sh`), opzione `options snd-hda-intel model=cs8409` (`etc/modprobe.d/alsa-base.conf`) e disattivazione del powersave audio in TLP.
+- **Protezione aggiornamenti**: Pacman hook `etc/pacman.d/hooks/99-verify-macbook-dkms.hook` + `usr/local/bin/verify-macbook-dkms.sh` che verifica automaticamente dopo ogni update di `linux`/`dkms` che tutti e 3 i moduli critici (`applesmc-next`, `facetimehd`, `snd_hda_macbookpro`) siano `installed`.
 
 ### 3. 📷 Fotocamera FaceTime HD PCIe
-- **Problema**: Webcam su bus PCIe proprietario non supportata da driver UVC standard e immagini con dominante violacea.
-- **Soluzione**: Modulo `facetimehd-dkms-git` con firmware estratto, abbinato alla regola udev `etc/udev/rules.d/99-facetimehd.rules` con parametri `v4l2-ctl` calibrati per bilanciamento del bianco, contrasto e saturazione.
+- **Problema**: Webcam su bus PCIe proprietario non supportata da driver UVC standard e colori alterati senza calibrazione sensore.
+- **Soluzione**: Modulo `facetimehd-dkms-git` con firmware `firmware.bin` e file di calibrazione reale **`1571_01XX.dat`** estratto dal driver Apple Boot Camp `041-89042` (`AppleCamera.sys`), installato in `/lib/firmware/facetimehd/1571_01XX.dat`.
 
-### 4. 📶 Wi-Fi Broadcom BCM4350
-- **Problema**: Disconnessioni frequenti, roaming aggressivo in background e ping instabile.
-- **Soluzione**: Parametri del modulo `options brcmfmac p2pon=0 roamoff=1` (`etc/modprobe.d/iwlwifi-bcmfmac.conf`), disattivazione del power save tramite udev `70-wifi-powersave.rules` e impostazione del regulatory domain italiano `IT`.
+### 4. 📶 Wi-Fi Broadcom BCM4350 & Bluetooth
+- **Wi-Fi**: `NetworkManager` con backend `iwd`, `options brcmfmac p2pon=0 roamoff=1` (`etc/modprobe.d/iwlwifi-bcmfmac.conf`), power save disattivato via `70-wifi-powersave.rules`, regulatory domain `IT` con tutti i canali 2.4 GHz (1–13) e 5 GHz europei (36–64, 100–140) attivi.
+- **Bluetooth**: Disabilitato intenzionalmente (`bluetooth.service` masked + `etc/modprobe.d/blacklist-bluetooth.conf`) per zero errori `hci0` al boot e consumi ridotti.
 
 ### 5. 🖥️ Display Retina & Calibrazione Colore
-- **Display**: Risoluzione 2560x1600 renderizzata a scala **1.6** in Wayland/Hyprland per la massima nitidezza visiva.
-- **Colore**: Profilo colore calibrato `macbook_retina.icc` applicato automaticamente al boot tramite `dispwin`.
-- **Flickering**: Parametri kernel `i915.enable_guc=2 i915.enable_psr=0 i915.enable_fbc=1 pcie_aspm=off` in GRUB.
+- **Display**: Risoluzione 2560x1600 a **10-bit nativi (`XRGB2101010`)**, scala **1.6** in Hyprland `0.57.2` con gestione nativa **Display P3 / Wide Color** via EDID (`cm = "edid"`, `supports_wide_color = 1`).
+- **GPU & Media**: Intel Iris Plus 640 (`iHD` VA-API con HW decode H.264, HEVC 10-bit, VP9 8/10-bit; `av1` escluso in Firefox `user.js` e `mpv.conf`), parametri kernel `i915.enable_guc=2 i915.enable_psr=0 i915.enable_fbc=1 pcie_aspm=off`.
 
-### 6. ⌨️ Tastiera Apple SPI, Tasto Fn & Retroilluminazione
-- Scambio Alt/Command (`swap_opt_cmd=1`) e mapping Fn/Ctrl via `hid_apple`, `keyd` e udev hwdb.
-- Script per ripristinare la retroilluminazione della tastiera a 255 (`/usr/local/bin/kbd-backlight.sh`).
+### 6. ⌨️ Tastiera Apple SPI, Trackpad & Lid Switch
+- **Tastiera**: Scambio Alt/Command (`swap_opt_cmd=1` in `hid_apple.conf`), scambio Fn/Ctrl gestito unicamente da `keyd` (`etc/keyd/default.conf`, senza conflitti `hid_apple`/hwdb), retroilluminazione a 255 (`/usr/local/bin/kbd-backlight.sh`).
+- **Trackpad**: Gesture nativa a **3 dita** (swipe orizzontale tra workspace stile macOS) in `hyprland.lua`.
+- **Lid Switch**: `HandleLidSwitch=ignore` in `etc/systemd/logind.conf.d/10-lid.conf` (evita il freeze al resume S3 `deep` dell'A1708), con spegnimento/riaccensione istantanei di `eDP-1` e `spi::kbd_backlight` gestiti nativamente da Hyprland (`binds.lua`).
+
+### 7. ⚡ Prestazioni, Ventole & Scheduler `sched_ext`
+- **TLP (`etc/tlp.conf`)**: Su presa AC (`PRF`) CPU sbloccata al **100%** (3.6 GHz Turbo, `EPP=performance`) e GPU Iris Plus 640 a **1000 MHz**; a batteria (`BAL`) `CPU_MAX_PERF=75` (race-to-idle senza Turbo).
+- **Ventole (`etc/mbpfan.conf`)**: Curva progressiva e reattiva (`min_fan1_speed=1200`, `max_fan1_speed=7200`, `low_temp=50`, `high_temp=62`, `max_temp=84`, `polling_interval=1`) affiancata da `thermald --adaptive`.
+- **Scheduler (`etc/default/scx`)**: **`scx_lavd --autopilot`** (`scx-scheds` via `scx.service`) per massima fluidità di Hyprland, PipeWire e input sul dual-core 4-thread anche sotto carico pesante.
+- **Sistema**: NTP attivo (`systemd-timesyncd`), cache Firefox in `tmpfs` 512 MB (`384 MB` max in `user.js`), `sysctl` no-swap (`etc/sysctl.d/99-memory-noswap.conf`), `journald` limitato a `200M` (`etc/systemd/journald.conf.d/00-size.conf`).
 
 ---
 
@@ -147,6 +155,7 @@ L'ambiente desktop è configurato in **Lua nativo** (`~/.config/hypr/hyprland.lu
 |---|---|
 | `SUPER + Return` | Apri terminale **Kitty** |
 | `SUPER + D` | Apri lanciatore applicazioni (**Rofi**) |
+| `SUPER + V` | Cronologia appunti (**cliphist** + Rofi) |
 | `SUPER + B` | Apri browser **Firefox Developer Edition** |
 | `SUPER + N` | Apri file manager **Nemo** |
 | `SUPER + S` | Apri editor Markdown **Apostrophe** (opacità 100%, `no_blur`, `hunspell-it`/`en_us` + `pandoc-cli`, ottimizzato Retina) |

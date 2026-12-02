@@ -27,7 +27,8 @@ user_pref("gfx.canvas.accelerated", true);
 user_pref("gfx.color_management.mode", 1);
 user_pref("gfx.color_management.enablev4", true);
 user_pref("gfx.color_management.rendering_intent", 0);
-user_pref("gfx.wayland.hdr", true);
+// Il pannello Retina A1708 è SDR Display P3 10-bit (non HDR/BT.2020)
+user_pref("gfx.wayland.hdr", false);
 
 // === WAYLAND / HYPRLAND NATIVO ===
 user_pref("widget.wayland.fractional-scale.enabled", true);
@@ -51,8 +52,9 @@ user_pref("browser.low_commit_space_threshold_mb", 768);
 user_pref("browser.tabs.min_inactive_duration_before_unload", 300000);
 
 // === CACHE SU RAM (tmpfs 512MB in ~/.cache/mozilla/firefox) ===
+// 384MB max per cache2 così restano ~128MB di margine per startupCache/shader-cache senza saturare il tmpfs
 user_pref("browser.cache.disk.enable", true);
-user_pref("browser.cache.disk.capacity", 524288);
+user_pref("browser.cache.disk.capacity", 393216);
 user_pref("browser.cache.disk.smart_size.enabled", false);
 user_pref("browser.cache.memory.enable", true);
 user_pref("browser.cache.memory.capacity", -1);

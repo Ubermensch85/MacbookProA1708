@@ -50,12 +50,12 @@ hl.window_rule({
 
 -- ── AnyDesk — finestre secondarie / sessioni ──────────────────────────────────
 hl.window_rule({
-    match  = { class = "^(Anydesk)$", modal = true },
+    match  = { class = "^([Aa]nydesk)$", modal = true },
     float  = true,
     center = true,
 })
 hl.window_rule({
-    match  = { class = "^(Anydesk)$", title = "negative:^(AnyDesk)$" },
+    match  = { class = "^([Aa]nydesk)$", title = "negative:^(AnyDesk)$" },
     float  = true,
     center = true,
 })
@@ -191,15 +191,20 @@ hl.window_rule({
 hl.window_rule({
     match   = { class = "^(org\\.gnome\\.gitlab\\.somas\\.Apostrophe)$" },
     opacity = "1.0 override 1.0 override",
+    no_blur = true,
 })
 
--- ── AnyDesk (Finestra principale) ────────────────────────────────────────────
+-- ── AnyDesk ──────────────────────────────────────────────────────────────────
 hl.window_rule({
-    match       = { class = "^(Anydesk)$", title = "^(AnyDesk)$" },
+    match                = { class = "^([Aa]nydesk)$" },
+    opacity              = "1.0 override 1.0 override",
+    no_shortcuts_inhibit = true,
+})
+hl.window_rule({
+    match       = { class = "^([Aa]nydesk)$", title = "^(AnyDesk)$" },
     float       = true,
     center      = true,
     size        = { 1400, 850 },
-    opacity     = "1.0 override 1.0 override",
     border_size = 0,
 })
 
@@ -256,12 +261,19 @@ hl.window_rule({
 })
 
 -- ════════════════════════════════════════════════════════════════════════════
--- LAYER RULES (Frosted Glass / Blur su Waybar, Rofi e Mako)
+-- LAYER RULES (Frosted Glass / Blur su Waybar, Wofi, Rofi e Mako)
 -- ════════════════════════════════════════════════════════════════════════════
 
 hl.layer_rule({
     name         = "topbar-blur",
     match        = { namespace = "^topbar$" },
+    blur         = true,
+    ignore_alpha = 0.5,
+})
+
+hl.layer_rule({
+    name         = "wofi-blur",
+    match        = { namespace = "^wofi$" },
     blur         = true,
     ignore_alpha = 0.5,
 })

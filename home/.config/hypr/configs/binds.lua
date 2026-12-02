@@ -28,21 +28,19 @@ hl.bind(mainMod .. " + SHIFT + F",       hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + C",               hl.dsp.window.center())
 
 -- ── Applicazioni ─────────────────────────────────────────────────────────────
-hl.bind(mainMod .. " + D",               hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(mainMod .. " + D",               hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))
 hl.bind(mainMod .. " + V",               hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p 'Clipboard' | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + Z",               hl.dsp.exec_cmd("hyprshot -m output"))
 hl.bind(mainMod .. " + B",               hl.dsp.exec_cmd("firefox-developer-edition"))
 hl.bind(mainMod .. " + N",               hl.dsp.exec_cmd("nemo"))
 hl.bind(mainMod .. " + A",               hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
-hl.bind(mainMod .. " + SHIFT + E",       hl.dsp.exec_cmd("$HOME/scripts/rofi-power.sh"))
-hl.bind(mainMod .. " + S",               hl.dsp.exec_cmd("hyprdvd --screensaver"))
-hl.bind(mainMod .. " + SHIFT + S",       hl.dsp.exec_cmd("apostrophe"))
+hl.bind(mainMod .. " + S",               hl.dsp.exec_cmd("apostrophe"))
 hl.bind(mainMod .. " + W",               hl.dsp.exec_cmd("$HOME/scripts/gammastep.sh toggle"))
 hl.bind(mainMod .. " + I",               hl.dsp.exec_cmd("~/battery_tooltip.sh"))
 
 -- ── Sistema & alimentazione ───────────────────────────────────────────────────
-hl.bind(mainMod .. " + Escape",          hl.dsp.exec_cmd("systemctl poweroff"))
-hl.bind("CTRL + Escape",                 hl.dsp.exec_cmd("$HOME/scripts/rofi-power.sh"))
+-- Spegnimento: tasto di accensione (systemd-logind HandlePowerKey=poweroff)
+hl.bind(mainMod .. " + Escape",          hl.dsp.exec_cmd("systemctl reboot"))
 hl.bind(mainMod .. " + E",               hl.dsp.exit())
 -- ── Mouse drag/resize ────────────────────────────────────────────────────────
 hl.bind(mainMod .. " + mouse:272",       hl.dsp.window.resize(), { mouse = true })

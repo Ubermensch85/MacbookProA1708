@@ -149,7 +149,8 @@ L'ambiente desktop è configurato in **Lua nativo** (`~/.config/hypr/hyprland.lu
 | `SUPER + D` | Apri lanciatore applicazioni (**Rofi**) |
 | `SUPER + B` | Apri browser **Firefox Developer Edition** |
 | `SUPER + N` | Apri file manager **Nemo** |
-| `SUPER + SHIFT + S` | Apri editor Markdown **Apostrophe** (opacità 100%, `hunspell-it`/`en_us` + `pandoc-cli`) |
+| `SUPER + S` | Apri editor Markdown **Apostrophe** (opacità 100%, `no_blur`, `hunspell-it`/`en_us` + `pandoc-cli`, ottimizzato Retina) |
+| `SUPER + SHIFT + S` | Avvia screensaver **hyprdvd** |
 | `SUPER + Q` | Chiudi finestra attiva |
 | `SUPER + O` | Modalità Finestra Fluttuante (Floating centrata 900x600) |
 | `SUPER + F` | Schermo intero (Fullscreen toggle) |

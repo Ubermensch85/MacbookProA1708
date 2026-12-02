@@ -1,0 +1,5 @@
+# Configuration for scx.service (MacBook Pro A1708 - i5-7360U 2C/4T)
+# scx_lavd: Latency-criticality Aware Virtual Deadline (ideale per desktop/laptop 4-thread)
+# --autopilot: adatta dinamicamente performance/balanced/powersave in base al carico reale (compatibile con TLP)
+SCX_SCHEDULER=scx_lavd
+SCX_FLAGS="--autopilot"

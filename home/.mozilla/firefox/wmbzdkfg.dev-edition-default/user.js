@@ -16,8 +16,9 @@ user_pref("image.mem.decode_bytes_at_a_time", 65536);
 
 // === WEBRENDER & ACCELERAZIONE GRAFICA 2D/3D (Intel Iris Plus 640) ===
 user_pref("gfx.webrender.all", true);
-// Evita il bug di disallineamento spazio colore (tinta rossa) su Wayland + Intel iHD
-user_pref("gfx.webrender.compositor", false);
+// Subsurface Wayland per video: delega il compositing video a Hyprland riducendo carico CPU/GPU.
+// (Se su Intel iHD dovessi notare colori video alterati, reimposta a false)
+user_pref("gfx.webrender.compositor", true);
 user_pref("gfx.webrender.compositor.force-enabled", false);
 user_pref("gfx.webrender.precache-shaders", true);
 user_pref("gfx.webrender.program-binary-disk", true);

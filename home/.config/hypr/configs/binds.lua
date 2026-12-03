@@ -71,14 +71,30 @@ hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+"),  { re
 hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("brightnessctl -d 'spi::kbd_backlight' set 25%-"), { repeating = true })
 hl.bind("XF86KbdBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -d 'spi::kbd_backlight' set +25%"), { repeating = true })
 
--- ── Lid switch ───────────────────────────────────────────────────────────────
+-- ── Lid switch (Clamshell ibrido con monitor/TV esterni) ─────────────────────
 -- switch:on = lid chiuso, switch:off = lid aperto
+-- Con monitor esterno disattiva eDP-1 (libera CRTC/GPU); senza monitor esterno usa DPMS off.
 hl.bind("switch:on:Lid Switch", function()
-    hl.dispatch(hl.dsp.dpms({ action = "off", monitor = "eDP-1" }))
+    if #hl.get_monitors() > 1 then
+        hl.monitor({ output = "eDP-1", disabled = true })
+    else
+        hl.dispatch(hl.dsp.dpms({ action = "off", monitor = "eDP-1" }))
+    end
     hl.exec_cmd("brightnessctl -d spi::kbd_backlight set 0%")
 end, { locked = true })
 
 hl.bind("switch:off:Lid Switch", function()
-    hl.dispatch(hl.dsp.dpms({ action = "on", monitor = "eDP-1" }))
+    local edp_active = false
+    for _, m in ipairs(hl.get_monitors()) do
+        if m.name == "eDP-1" then
+            edp_active = true
+            break
+        end
+    end
+    if not edp_active then
+        hl.exec_cmd("hyprctl reload")
+    else
+        hl.dispatch(hl.dsp.dpms({ action = "on", monitor = "eDP-1" }))
+    end
     hl.exec_cmd("brightnessctl -d spi::kbd_backlight set 100%")
 end, { locked = true })

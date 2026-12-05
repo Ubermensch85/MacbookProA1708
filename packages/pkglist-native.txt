@@ -177,6 +177,7 @@ slurp
 smartmontools
 snes9x-gtk
 strace
+streamlink
 subversion
 sudo
 swappy

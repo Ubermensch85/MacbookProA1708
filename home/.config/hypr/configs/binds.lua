@@ -28,7 +28,7 @@ hl.bind(mainMod .. " + SHIFT + F",       hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + C",               hl.dsp.window.center())
 
 -- ── Applicazioni ─────────────────────────────────────────────────────────────
-hl.bind(mainMod .. " + D",               hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))
+hl.bind(mainMod .. " + D",               hl.dsp.exec_cmd("pkill rofi || rofi -show drun"))
 hl.bind(mainMod .. " + V",               hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p 'Clipboard' | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + Z",               hl.dsp.exec_cmd("hyprshot -m output"))
 hl.bind(mainMod .. " + B",               hl.dsp.exec_cmd("firefox-developer-edition"))

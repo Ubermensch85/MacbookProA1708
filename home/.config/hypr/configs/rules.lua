@@ -261,7 +261,7 @@ hl.window_rule({
 })
 
 -- ════════════════════════════════════════════════════════════════════════════
--- LAYER RULES (Frosted Glass / Blur su Waybar, Wofi, Rofi e Mako)
+-- LAYER RULES (Frosted Glass / Blur su Waybar, Rofi e Mako)
 -- ════════════════════════════════════════════════════════════════════════════
 
 hl.layer_rule({
@@ -272,17 +272,12 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-    name         = "wofi-blur",
-    match        = { namespace = "^wofi$" },
-    blur         = true,
-    ignore_alpha = 0.5,
-})
-
-hl.layer_rule({
     name         = "rofi-blur",
     match        = { namespace = "^rofi$" },
     blur         = true,
-    ignore_alpha = 0.5,
+    ignore_alpha = 0.2,
+    dim_around   = true,
+    animation    = "popin 85%",
 })
 
 hl.layer_rule({

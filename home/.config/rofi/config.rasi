@@ -1,18 +1,6 @@
-/*
-** Riccardo Palombo - https://riccardo.im
-** Preparato per la community Patreon: patreon.com/riccardopalombo
-*/
+/* ~/.config/rofi/config.rasi
+ * Configurazione Rofi (Wayland nativo 2.1.2) — MacBook Pro A1708
+ * Tema Nord Frosted Glass + Electric Blue
+ */
 
-configuration {
-  timeout {
-      delay:  5;
-      action: "kb-cancel";
-  }
-  drun-display-format: "<span text-transform='uppercase'>{name}</span>";
-  display-drun: "";
-  hover-select: true;
-  me-select-entry: "";
-  me-accept-entry: [MousePrimary];
-}
-@theme "waybar-blue.rasi"
-
+@theme "~/.config/rofi/nord-card.rasi"

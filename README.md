@@ -70,12 +70,12 @@ Questo repository contiene:
 
 ### 5. 🖥️ Display Retina & Calibrazione Colore
 - **Display**: Risoluzione 2560x1600 a **10-bit nativi (`XRGB2101010`)**, scala **1.6** in Hyprland `0.57.2` con gestione nativa **Display P3 / Wide Color** via EDID (`cm = "edid"`, `supports_wide_color = 1`).
-- **GPU & Media**: Intel Iris Plus 640 (`iHD` VA-API con HW decode H.264, HEVC 10-bit, VP9 8/10-bit; `av1` escluso in Firefox `user.js` e `mpv.conf`), parametri kernel `i915.enable_guc=2 i915.enable_psr=0 i915.enable_fbc=1 pcie_aspm=off`.
+- **GPU & Media**: Intel Iris Plus 640 (`iHD` VA-API con HW decode H.264, HEVC 10-bit, VP9 8/10-bit; `av1` escluso in Firefox `user.js` e `mpv.conf`, `gfx.webrender.compositor = true` per compositing video su subsurface Wayland), parametri kernel `i915.enable_guc=2 i915.enable_psr=0 i915.enable_fbc=1 pcie_aspm=off`.
 
 ### 6. ⌨️ Tastiera Apple SPI, Trackpad & Lid Switch
 - **Tastiera**: Scambio Alt/Command (`swap_opt_cmd=1` in `hid_apple.conf`), scambio Fn/Ctrl gestito unicamente da `keyd` (`etc/keyd/default.conf`, senza conflitti `hid_apple`/hwdb), retroilluminazione a 255 (`/usr/local/bin/kbd-backlight.sh`).
 - **Trackpad**: Gesture nativa a **3 dita** (swipe orizzontale tra workspace stile macOS) in `hyprland.lua`.
-- **Lid Switch**: `HandleLidSwitch=ignore` in `etc/systemd/logind.conf.d/10-lid.conf` (evita il freeze al resume S3 `deep` dell'A1708), con spegnimento/riaccensione istantanei di `eDP-1` e `spi::kbd_backlight` gestiti nativamente da Hyprland (`binds.lua`).
+- **Lid Switch (Clamshell Ibrido)**: `HandleLidSwitch=ignore` in `etc/systemd/logind.conf.d/10-lid.conf` (evita il freeze al resume S3 `deep` dell'A1708). In `binds.lua`, alla chiusura del coperchio disattiva `eDP-1` (vero clamshell che libera CRTC/GPU) se è collegato un monitor esterno, altrimenti spegne il pannello via DPMS; spegne/riaccende sempre `spi::kbd_backlight` e alla riapertura ripristina `eDP-1` (`hyprctl reload` se disabilitato, `dpms on` altrimenti).
 
 ### 7. ⚡ Prestazioni, Ventole & Scheduler `sched_ext`
 - **TLP (`etc/tlp.conf`)**: Su presa AC (`PRF`) CPU sbloccata al **100%** (3.6 GHz Turbo, `EPP=performance`) e GPU Iris Plus 640 a **1000 MHz**; a batteria (`BAL`) `CPU_MAX_PERF=75` (race-to-idle senza Turbo).
@@ -144,7 +144,7 @@ L'ambiente desktop è configurato in **Lua nativo** (`~/.config/hypr/hyprland.lu
 
 - **Compositor**: Hyprland con blur attivo, bordi eleganti e animazioni fluide.
 - **Status Bar**: Waybar tematizzata con visualizzazione carico CPU, memoria, volume, batteria con stato percentuale reale e data/ora.
-- **Launcher**: Rofi Wayland con tema coerente.
+- **Launcher**: **Rofi Wayland nativo** (`2.1.2`) con tema Nord Frosted Glass card (`nord-card.rasi`), `dim_around` e animazione `popin 85%` su Hyprland (`rules.lua`).
 - **OSD**: Wob per regolazione istantanea di volume e luminosità dello schermo.
 - **Notifiche**: Mako integrato con lo script di monitoraggio batteria.
 
@@ -165,7 +165,7 @@ L'ambiente desktop è configurato in **Lua nativo** (`~/.config/hypr/hyprland.lu
 | `SUPER + F` | Schermo intero (Fullscreen toggle) |
 | `SUPER + Z` | Cattura screenshot con **Hyprshot** |
 | `SUPER + I` | Mostra notifica dettagliata salute batteria e consumi in Watt |
-| `SUPER + W` | Toggle luce notturna (**Gammastep**) |
+| `SUPER + W` | Toggle luce notturna (**hyprsunset** via `gammastep.sh`) |
 | `SUPER + A` | Ricarica barra **Waybar** |
 | `SUPER + SHIFT + E` | Menù spegnimento / riavvio (**rofi-power.sh**) |
 
@@ -195,5 +195,5 @@ chmod +x install.sh
 - `home/battery_tooltip.sh`: Genera una notifica con salute percentuale reale della batteria calcolata rispetto al design capacity nominale, stato di carica e wattaggio istantaneo assorbito.
 - `home/scripts/set-charge-limit.sh`: Imposta manualmente o automaticamente il tetto di carica all'80% direttamente nel chip SMC.
 - `home/scripts/apply-hardware-optimizations.sh`: Riapplica in qualsiasi momento le ottimizzazioni di frequenza GPU, ASPM e parametri GRUB.
-- `home/.config/waybar/arch-script.sh` & `home/.config/fastfetch/config.jsonc`: Popup system info dall'icona Arch su Waybar (finestra floating `660×360` centrata) con `fastfetch`, immagine tramite `kitty-icat`, IP locale e Boot Time.
-- `home/scripts/skytg24.sh` & `home/scripts/telemia.sh` (alias `skytg24` / `telemia` in `.zshrc`): Dirette streaming in PIP floating `480×270` in alto a destra (`--wayland-app-id=mpv-pip`, `vo=gpu` + `hwdec=vaapi`). Su terminali floating (`fly-kitty`, escluso da `swallow_exception_regex`), la finestra di lancio viene parcheggiata temporaneamente su `special:swallow` tramite `hyprctl dispatch` Lua e ripristinata automaticamente alla chiusura di `mpv`.
+- `home/.config/waybar/arch-script.sh` & `home/.config/fastfetch/config.jsonc`: Popup system info dall'icona Arch su Waybar (finestra floating `660×360` centrata) con `fastfetch`, immagine tramite `kitty-icat`, IP locale, Boot Time e ricentraggio automatico su `SIGWINCH`.
+- `home/scripts/skytg24.sh` & `home/scripts/telemia.sh` (alias `skytg24` / `telemia` in `.zshrc`): Dirette streaming in PIP floating `480×270` in alto a destra (`--wayland-app-id=mpv-pip`, Sky TG24 tramite API diretta Sky, `vo=gpu` + `hwdec=vaapi`). Su terminali `kitty` (sia tiled che floating), imposta `noswallow` (escluso da `swallow_exception_regex`), parcheggia la finestra su `special:swallow` tramite `hyprctl dispatch` Lua e ripristina finestra e titolo alla chiusura di `mpv`.

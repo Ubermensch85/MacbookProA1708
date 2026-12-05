@@ -64,10 +64,11 @@ hl.window_rule({
 -- SISTEMA E UTILITY (MacBook + X280)
 -- ════════════════════════════════════════════════════════════════════════════
 
--- ── Polkit Authentication Agent ──────────────────────────────────────────────
+-- ── Polkit Authentication Agent (hyprpolkitagent) ────────────────────────────
 hl.window_rule({
-    match = { class = "^(org.kde.polkit-kde-authentication-agent-1)$" },
-    float = true,
+    match  = { class = "^(hyprpolkitagent)$" },
+    float  = true,
+    center = true,
 })
 
 -- ── Pavucontrol (Mixer audio PulseAudio/PipeWire) ────────────────────────────

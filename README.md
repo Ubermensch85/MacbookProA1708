@@ -81,7 +81,7 @@ Questo repository contiene:
 - **TLP (`etc/tlp.conf`)**: Su presa AC (`PRF`) CPU sbloccata al **100%** (3.6 GHz Turbo, `EPP=performance`) e GPU Iris Plus 640 a **1000 MHz**; a batteria (`BAL`) `CPU_MAX_PERF=75` (race-to-idle senza Turbo).
 - **Ventole (`etc/mbpfan.conf`)**: Curva progressiva e reattiva (`min_fan1_speed=1200`, `max_fan1_speed=7200`, `low_temp=50`, `high_temp=62`, `max_temp=84`, `polling_interval=1`) affiancata da `thermald --adaptive`.
 - **Scheduler (`etc/default/scx`)**: **`scx_lavd --autopilot`** (`scx-scheds` via `scx.service`) per massima fluidità di Hyprland, PipeWire e input sul dual-core 4-thread anche sotto carico pesante.
-- **Sistema**: NTP attivo (`systemd-timesyncd`), cache Firefox in `tmpfs` 512 MB (`384 MB` max in `user.js`), `sysctl` no-swap (`etc/sysctl.d/99-memory-noswap.conf`), `journald` limitato a `200M` (`etc/systemd/journald.conf.d/00-size.conf`).
+- **Sistema**: NTP attivo (`systemd-timesyncd`), partizione EFI `/boot` in `noauto,x-systemd.automount` (`etc/fstab`, salta `fsck.vfat` al boot), cache Firefox in `tmpfs` 512 MB (`384 MB` max in `user.js`), `sysctl` no-swap (`etc/sysctl.d/99-memory-noswap.conf`), `journald` limitato a `200M` (`etc/systemd/journald.conf.d/00-size.conf`).
 
 ---
 
@@ -146,7 +146,7 @@ L'ambiente desktop è configurato in **Lua nativo** (`~/.config/hypr/hyprland.lu
 - **Status Bar**: Waybar tematizzata con visualizzazione carico CPU, memoria, volume, batteria con stato percentuale reale e data/ora.
 - **Launcher**: **Rofi Wayland nativo** (`2.1.2`) con tema Nord Frosted Glass card (`nord-card.rasi`), `dim_around` e animazione `popin 85%` su Hyprland (`rules.lua`).
 - **OSD**: Wob per regolazione istantanea di volume e luminosità dello schermo.
-- **Notifiche**: Mako integrato con lo script di monitoraggio batteria.
+- **Notifiche & Polkit**: Mako integrato con lo script di monitoraggio batteria; autenticazione Polkit nativa Wayland via `hyprpolkitagent.service` (`systemd --user`).
 
 ---
 

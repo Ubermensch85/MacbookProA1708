@@ -19,7 +19,7 @@ hl.on("hyprland.start", function()
 
     -- ── Demoni di sistema ─────────────────────────────────────────────────────
     hl.exec_cmd("mako")
-    hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+    -- polkit gestito da hyprpolkitagent.service (systemd --user)
     hl.exec_cmd("/usr/local/bin/kbd-backlight.sh")
     hl.exec_cmd("udiskie --no-tray")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")

@@ -46,14 +46,12 @@ exfat-utils
 eza
 fastfetch
 fd
-feh
 ffmpeg4.4
 firefox-developer-edition
 firefox-developer-edition-i18n-it
 fish
 foot
 fzf
-gammastep
 gcc
 gdb
 ghostwriter
@@ -81,6 +79,7 @@ hyprland
 hyprland-qt-support
 hyprpaper
 hyprpicker
+hyprpolkitagent
 hyprshot
 hyprsunset
 imv
@@ -153,7 +152,6 @@ pipewire-alsa
 pipewire-jack
 pipewire-pulse
 plocate
-polkit-kde-agent
 powertop
 profile-sync-daemon
 pulsemixer
@@ -213,7 +211,6 @@ wl-clipboard
 wlsunset
 wob
 woff2-font-awesome
-wofi
 xcb-util-xrm
 xdg-desktop-portal
 xdg-desktop-portal-gtk

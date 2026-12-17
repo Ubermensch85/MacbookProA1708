@@ -1,4 +1,10 @@
 {
+    // =========================================================================
+    // ~/.config/waybar/config
+    // Waybar v0.16.0 — MacBook Pro A1708 / Hyprland 0.57.2
+    // Documentazione ufficiale: https://github.com/Alexays/Waybar/wiki
+    // =========================================================================
+
     "name": "topbar",
     "layer": "top",
     "position": "top",
@@ -9,6 +15,7 @@
     "margin-right": 3,
     "reload_style_on_change": true,
 
+    // ── Distribuzione Moduli ─────────────────────────────────────────────────
     "modules-left": [
         "custom/arch",
         "custom/pacman",
@@ -26,47 +33,50 @@
         "backlight",
         "pulseaudio",
         "battery",
-        "network",
+        "custom/network",
         "tray",
         "clock"
     ],
 
+    // ── Centro: Workspaces Hyprland ──────────────────────────────────────────
     "hyprland/workspaces": {
-        "format": "{icon}",
-        "on-click": "activate",
-        "on-scroll-up": "hyprctl dispatch workspace e-1",
-        "on-scroll-down": "hyprctl dispatch workspace e+1",
+        "format": "<span font='DejaVu Serif 11'>{icon}</span>",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
         "format-icons": {
-            "1": "<span font='DejaVu Serif 11'>Ⅰ</span>",
-            "2": "<span font='DejaVu Serif 11'>Ⅱ</span>",
-            "3": "<span font='DejaVu Serif 11'>Ⅲ</span>",
-            "4": "<span font='DejaVu Serif 11'>Ⅳ</span>",
-            "5": "<span font='DejaVu Serif 11'>Ⅴ</span>",
-            "6": "<span font='DejaVu Serif 11'>Ⅵ</span>",
-            "7": "<span font='DejaVu Serif 11'>Ⅶ</span>",
-            "8": "<span font='DejaVu Serif 11'>Ⅷ</span>",
-            "9": "<span font='DejaVu Serif 11'>Ⅸ</span>",
-            "10": "<span font='DejaVu Serif 11'>Ⅹ</span>"
+            "1": "Ⅰ",
+            "2": "Ⅱ",
+            "3": "Ⅲ",
+            "4": "Ⅳ",
+            "5": "Ⅴ",
+            "6": "Ⅵ",
+            "7": "Ⅶ",
+            "8": "Ⅷ",
+            "9": "Ⅸ",
+            "10": "Ⅹ"
         }
     },
 
+    // ── Sinistra: Sistema, Risorse e Meteo ───────────────────────────────────
     "custom/arch": {
         "format": " <span size='x-large'>󰣇</span> ",
-        "tooltip": "Clicca per system info",
-        "on-click": "exec ~/.config/waybar/arch-script.sh"
+        "tooltip": true,
+        "tooltip-format": "Clicca per system info",
+        "on-click": "~/.config/waybar/arch-script.sh"
     },
 
     "custom/pacman": {
         "format": "<span size='large'>󰮯</span>  {}",
         "interval": 1800,
         "exec": "checkupdates 2>/dev/null | wc -l | tr -d '\\n' || echo 0",
-        "exec-if": "which checkupdates",
-        "on-click": "kitty --title fly-foot-write /home/ubermensch/.config/waybar/scripts/update_system.sh",
+        "exec-if": "command -v checkupdates >/dev/null",
+        "on-click": "kitty --title fly-foot-write ~/.config/waybar/scripts/update_system.sh",
+        "on-click-right": "pkill -RTMIN+8 -x waybar",
         "signal": 8
     },
 
     "disk": {
-        "interval": 30,
+        "interval": 60,
         "format": "󰋊  {percentage_used}%",
         "tooltip-format": "Disco: {used} / {total} ({percentage_used}%)",
         "path": "/",
@@ -74,13 +84,15 @@
     },
 
     "cpu": {
+        "interval": 5,
         "format": "  {usage}%",
         "tooltip": true,
         "on-click": "kitty --title fly-foot-tiled -e htop"
     },
 
     "memory": {
-        "format": "󰘚  {}%",
+        "interval": 10,
+        "format": "󰘚  {percentage}%",
         "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G ({percentage}%)"
     },
 
@@ -90,15 +102,18 @@
         "interval": 1800,
         "exec": "~/.config/waybar/script/weather.sh",
         "return-type": "json",
-        "on-click": "pkill -RTMIN+10 waybar",
+        "on-click": "pkill -RTMIN+10 -x waybar",
         "signal": 10
     },
 
+    // ── Destra: Sensori, Controlli, Rete, Tray e Orologio ────────────────────
     "temperature": {
-        "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        // Sensore CPU Intel Package id 0 (stabile tra i riavvii via hwmon-path-abs)
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
         "critical-threshold": 80,
         "format": "  {temperatureC}°C",
-        "tooltip-format": "Temperatura CPU: {temperatureC}°C"
+        "tooltip-format": "Temperatura CPU (Package): {temperatureC}°C"
     },
 
     "custom/gammastep": {
@@ -122,7 +137,7 @@
         "scroll-step": 5,
         "format": "{icon}  {volume}%",
         "format-bluetooth": "{icon}  {volume}%",
-        "format-muted": "󰝟 ",
+        "format-muted": "󰝟",
         "format-bluetooth-muted": "󰝟",
         "format-icons": {
             "headphone": "",
@@ -134,7 +149,7 @@
             "default": ["", "", ""]
         },
         "on-click": "pavucontrol",
-        "on-click-right": "pamixer -t",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "tooltip-format": "Volume: {volume}%"
     },
 
@@ -149,15 +164,12 @@
         "format-icons": ["", "", "", "", ""]
     },
 
-    "network": {
-        "format-wifi": "󰤨 ",
-        "format-ethernet": "󰈀 ",
-        "format-disconnected": "󰤮 ",
-        "format-linked": "󰤨 ",
-        "format": "󰤨 ",
-        "tooltip-format-wifi": "WiFi: {essid}\nSegnale: {signalStrength}%\nIP: {ipaddr}",
-        "tooltip-format-ethernet": "Ethernet: {ifname}\nIP: {ipaddr}",
-        "tooltip-format-disconnected": "Nessuna connessione di rete",
+    "custom/network": {
+        "exec": "~/.config/waybar/scripts/network_status.sh",
+        "return-type": "json",
+        "interval": 5,
+        "format": "{}",
+        "tooltip": true,
         "on-click": "networkmanager_dmenu"
     },
 
@@ -168,7 +180,7 @@
     "clock": {
         "format": "  {:%H:%M}",
         "format-alt": "{:%d-%m-%Y}",
-        "interval": 1,
+        "interval": 30,
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "mode": "month",

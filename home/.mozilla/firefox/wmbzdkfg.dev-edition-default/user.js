@@ -20,6 +20,8 @@ user_pref("gfx.webrender.all", true);
 // (Se su Intel iHD dovessi notare colori video alterati, reimposta a false)
 user_pref("gfx.webrender.compositor", true);
 user_pref("gfx.webrender.compositor.force-enabled", false);
+// Layer Compositor sperimentale disabilitato: su Intel Kaby Lake (Iris Plus 640) + scale 1.6x può tenere la GPU a clock elevati
+user_pref("gfx.webrender.layer-compositor", false);
 user_pref("gfx.webrender.precache-shaders", true);
 user_pref("gfx.webrender.program-binary-disk", true);
 user_pref("gfx.canvas.accelerated", true);
@@ -34,6 +36,10 @@ user_pref("gfx.wayland.hdr", false);
 // === WAYLAND / HYPRLAND NATIVO ===
 user_pref("widget.wayland.fractional-scale.enabled", true);
 user_pref("widget.wayland.vsync.enabled", true);
+// Comunica a Hyprland le regioni opache della finestra evitando blur/compositing inutili
+user_pref("widget.wayland.opaque-region.enabled", true);
+// Picture-in-Picture nativo Wayland (sperimentale Firefox 163)
+user_pref("widget.wayland.experimental.pip.enabled", true);
 user_pref("widget.use-xdg-desktop-portal.file-picker", 1);
 user_pref("widget.use-xdg-desktop-portal.mime-handler", 1);
 user_pref("widget.use-xdg-desktop-portal.settings", 1);
@@ -42,6 +48,8 @@ user_pref("widget.use-xdg-desktop-portal.settings", 1);
 user_pref("media.ffmpeg.vaapi.enabled", true);
 user_pref("media.hardware-video-decoding.enabled", true);
 user_pref("media.rdd-ffmpeg.enabled", true);
+// Accelerazione H.264 (decoding + encoding VA-API EncSliceLP) per WebRTC (Meet, Discord, Zoom)
+user_pref("media.hardware-video-encoding.enabled", true);
 user_pref("media.webrtc.hw.h264.enabled", true);
 // Kaby Lake Gen9.5 non possiede decoder hardware AV1: forza VP9/H.264 in HW
 user_pref("media.av1.enabled", false);

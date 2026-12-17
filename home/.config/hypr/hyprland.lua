@@ -1,56 +1,24 @@
+-- =============================================================================
 -- ~/.config/hypr/hyprland.lua
--- MacBookPro14,1 — Hyprland 0.55 Lua config
--- Verificato su wiki.hypr.land latest git (maggio 2026)
+-- Hyprland 0.57.2 — Configurazione Modulare Lua
+-- Hardware: MacBook Pro A1708 (Intel i5-7360U / Iris Plus Graphics 640 / Retina P3)
+-- Documentazione ufficiale: https://wiki.hypr.land/configuring/
+-- =============================================================================
+--
+-- Architettura dei moduli (ordine coerente con il ciclo di vita ufficiale):
+--   1. configs.execs       — Variabili d'ambiente Wayland e autostart sessione
+--   2. configs.monitors    — Display Retina 10-bit P3, DP-2 e helper clamshell
+--   3. configs.core        — Motore compositor, rendering, cursor, misc, layout
+--   4. configs.appearance  — Tema Nord + Electric Blue, bordi, blur, animazioni
+--   5. configs.input       — Tastiera IT, trackpad Force Touch e gesture 3 dita
+--   6. configs.binds       — Keybindings, dispatchers nativi e clamshell ibrido
+--   7. configs.rules       — Window rules e layer rules (con nomi espliciti)
+-- =============================================================================
 
 require("configs.execs")
+require("configs.monitors")
+require("configs.core")
 require("configs.appearance")
-require("configs.rules")
+require("configs.input")
 require("configs.binds")
-
--- ── Monitor ───────────────────────────────────────────────────────────────────
-hl.monitor({
-    output              = "eDP-1",
-    mode                = "2560x1600@60",
-    position            = "0x0",
-    scale               = 1.6,
-    bitdepth            = 10,
-    cm                  = "edid",
-    supports_wide_color = 1,
-})
-hl.monitor({ output = "DP-2",  mode = "3840x2160@60", position = "1600x0", scale = 2.0 })
--- Fallback per monitor non specificati
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
-
--- ── Config globale ────────────────────────────────────────────────────────────
-hl.config({
-    input = {
-        kb_layout    = "it",
-        follow_mouse = 1,
-        sensitivity  = -0.2,
-        touchpad = {
-            natural_scroll       = true,
-            disable_while_typing = true,
-            tap_to_click         = true,
-        },
-    },
-    dwindle = {
-        preserve_split         = true,
-        split_width_multiplier = 1.5,
-    },
-    misc = {
-        disable_hyprland_logo   = true,
-        enable_swallow          = true,
-        swallow_regex           = "^(kitty)$",
-        swallow_exception_regex = "^(fly-kitty|noswallow)$",
-        vrr                     = 0,
-    },
-    render = {
-        direct_scanout = 1,
-    },
-    xwayland = {
-        force_zero_scaling = true,
-    },
-})
-
--- ── Gesture Trackpad (stile macOS: swipe 3 dita per cambiare workspace) ──────
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+require("configs.rules")

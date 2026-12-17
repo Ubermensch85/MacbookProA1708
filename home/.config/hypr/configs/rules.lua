@@ -1,256 +1,53 @@
+-- =============================================================================
 -- ~/.config/hypr/configs/rules.lua
--- MacBookPro14,1 — Hyprland 0.57.2
--- Regole Finestre allineate a ThinkPad X280
--- Static effects: float, tile, fullscreen, move, size, center, pin, workspace
--- Dynamic effects: opacity, border_color, border_size, rounding, no_focus, ...
+-- Hyprland 0.57.2 — Window Rules e Layer Rules (MacBook Pro A1708)
+-- Ref: https://wiki.hypr.land/configuring/core/rules/
+--
+-- Effetti statici (valutati all'apertura):
+--   float, tile, fullscreen, maximize, move, size, center, pseudo,
+--   monitor, workspace, pin, no_initial_focus, suppress_event
+-- Effetti dinamici (rivalutati al cambio di stato/proprietà):
+--   opacity, border_color, border_size, rounding, no_blur, no_shadow,
+--   no_focus, idle_inhibit, render_unfocused, no_shortcuts_inhibit, ...
+-- =============================================================================
+
+local OPAQUE        = "1.0 override 1.0 override"
+local GEFORCE_CLASS = "^([Gg]e[Ff]orce.*|geforcenow-electron)$"
+
+--- Helper idiomatico Lua per finestre floating + centrate.
+---@param name string
+---@param match table<string, string|number|boolean>
+---@param extra? table<string, any>
+local function float_centered(name, match, extra)
+    local spec = {
+        name   = name,
+        match  = match,
+        float  = true,
+        center = true,
+    }
+    if extra then
+        for k, v in pairs(extra) do
+            spec[k] = v
+        end
+    end
+    return hl.window_rule(spec)
+end
 
 -- ════════════════════════════════════════════════════════════════════════════
--- REGOLE GLOBALI DI COMPORTAMENTO
+-- REGOLE GLOBALI (Comportamento Base & Compatibilità XWayland)
 -- ════════════════════════════════════════════════════════════════════════════
 
--- Ignora richieste arbitrarie di massimizzazione (es. app Electron, browser, Steam)
+-- Ignora richieste arbitrarie di massimizzazione (app Electron, browser, ecc.)
 hl.window_rule({
     name           = "suppress-maximize-events",
     match          = { class = ".*" },
     suppress_event = "maximize",
 })
 
--- ════════════════════════════════════════════════════════════════════════════
--- DIALOG E FINESTRE MODALI
--- ════════════════════════════════════════════════════════════════════════════
-
--- Regola globale: qualsiasi finestra riconosciuta nativamente come modale (Wayland)
+-- Fix drag & drop su XWayland (regola ufficiale Hyprland)
 hl.window_rule({
-    match  = { modal = true },
-    float  = true,
-    center = true,
-})
-
--- Fallback per dialog e finestre di dialogo che non dichiarano modal (XWayland e app legacy)
-hl.window_rule({
-    match  = { title = "^(Open File|Open Folder|Save As|Save File|Salva come|Apri|Preferences|Settings|Impostazioni|Print|Stampa|Alert|Confirm|Error|Warning|About|Find|Search).*$" },
-    float  = true,
-    center = true,
-})
-
--- ── Firefox Developer Edition — dialog interni ───────────────────────────────
-hl.window_rule({
-    match  = { class = "^firefox-developer-edition$", modal = true },
-    float  = true,
-    center = true,
-})
-hl.window_rule({
-    match  = {
-        class = "^firefox-developer-edition$",
-        title = "^(Opening|Save|Salva|Enter name|Alert|Confirm|Print|About Mozilla).*$",
-    },
-    float  = true,
-    center = true,
-})
-
--- ── AnyDesk — finestre secondarie / sessioni ──────────────────────────────────
-hl.window_rule({
-    match  = { class = "^([Aa]nydesk)$", modal = true },
-    float  = true,
-    center = true,
-})
-hl.window_rule({
-    match  = { class = "^([Aa]nydesk)$", title = "negative:^(AnyDesk)$" },
-    float  = true,
-    center = true,
-})
-
--- ════════════════════════════════════════════════════════════════════════════
--- SISTEMA E UTILITY (MacBook + X280)
--- ════════════════════════════════════════════════════════════════════════════
-
--- ── Polkit Authentication Agent (hyprpolkitagent) ────────────────────────────
-hl.window_rule({
-    match  = { class = "^(hyprpolkitagent)$" },
-    float  = true,
-    center = true,
-})
-
--- ── Pavucontrol (Mixer audio PulseAudio/PipeWire) ────────────────────────────
-hl.window_rule({
-    match  = { class = "^(pavucontrol|org.pulseaudio.pavucontrol)$" },
-    float  = true,
-    size   = { 820, 560 },
-    center = true,
-})
-
--- ── fly-foot-write (updater) ─────────────────────────────────────────────────
-hl.window_rule({
-    match  = { initial_title = "^(fly-foot-write)$" },
-    float  = true,
-    size   = { 858, 534 },
-    center = true,
-})
-hl.window_rule({
-    match  = { title = "^(fly-foot-write)$" },
-    float  = true,
-    size   = { 858, 534 },
-    center = true,
-})
-
--- ── fly-kitty (quick floating terminal) ───────────────────────────────────────
-hl.window_rule({
-    match  = { initial_title = "^(fly-kitty)$" },
-    float  = true,
-    size   = { 900, 600 },
-    center = true,
-})
-hl.window_rule({
-    match  = { title = "^(fly-kitty)$" },
-    float  = true,
-    size   = { 900, 600 },
-    center = true,
-})
-
--- ── fly-foot-tiled (htop monitor) ─────────────────────────────────────────────
-hl.window_rule({
-    match  = { initial_title = "^(fly-foot-tiled)$" },
-    float  = true,
-    size   = { 900, 600 },
-    center = true,
-})
-hl.window_rule({
-    match  = { title = "^(fly-foot-tiled)$" },
-    float  = true,
-    size   = { 900, 600 },
-    center = true,
-})
-
--- ── fly-foot-info (foot) ──────────────────────────────────────────────────────
-hl.window_rule({
-    match = { initial_class = "^(foot)$", initial_title = "^(fly-foot-info)$" },
-    float = true,
-    pin   = true,
-    size  = { 900, 600 },
-    move  = { "45%", "8%" },
-})
-
--- ── fly-foot-info class diretta ───────────────────────────────────────────────
-hl.window_rule({
-    match  = { class = "^(fly-foot-info)$" },
-    float  = true,
-    size   = { 858, 534 },
-    center = true,
-})
-
--- ── fly-kitty-info ───────────────────────────────────────────────────────────
-hl.window_rule({
-    match  = { class = "^(fly-kitty-info)$" },
-    float  = true,
-    size   = { 660, 360 },
-    center = true,
-})
-hl.window_rule({
-    match  = { class = "^(fly-kitty-info)$", initial_title = "^(fly-kitty-info)$" },
-    float  = true,
-    size   = { 660, 360 },
-    center = true,
-})
-
--- ── Kitty su workspace 2 ─────────────────────────────────────────────────────
-hl.window_rule({
-    match = { class = "^(kitty)$", workspace = "2" },
-    float = true,
-    size  = { 700, 450 },
-    move  = { 864, 80 },
-})
-
--- ════════════════════════════════════════════════════════════════════════════
--- BROWSER WEB (100% opachi, nessuna trasparenza)
--- ════════════════════════════════════════════════════════════════════════════
-
-hl.window_rule({
-    match   = { class = "^(firefox-developer-edition|firefox|librewolf|chromium|brave-browser)$" },
-    opacity = "1.0 override 1.0 override",
-})
-
--- ════════════════════════════════════════════════════════════════════════════
--- APPLICAZIONI SPECIFICHE & MEDIA (100% opache)
--- ════════════════════════════════════════════════════════════════════════════
-
--- ── Player video e visualizzatori documenti ──────────────────────────────────
-hl.window_rule({
-    match   = { class = "^(mpv|haruna|[Aa]tril)$" },
-    opacity = "1.0 override 1.0 override",
-})
-
--- ── Sky TG24 & Telemia (MPV floating PIP in alto a destra) ───────────────────
-hl.window_rule({
-    match   = { class = "^(mpv-pip)$" },
-    float   = true,
-    size    = { 480, 270 },
-    move    = { 1100, 48 },
-    opacity = "1.0 override 1.0 override",
-})
-
--- ── Apostrophe (Editor Markdown) ──────────────────────────────────────────────
-hl.window_rule({
-    match   = { class = "^(org\\.gnome\\.gitlab\\.somas\\.Apostrophe)$" },
-    opacity = "1.0 override 1.0 override",
-    no_blur = true,
-})
-
--- ── AnyDesk ──────────────────────────────────────────────────────────────────
-hl.window_rule({
-    match                = { class = "^([Aa]nydesk)$" },
-    opacity              = "1.0 override 1.0 override",
-    no_shortcuts_inhibit = true,
-})
-hl.window_rule({
-    match       = { class = "^([Aa]nydesk)$", title = "^(AnyDesk)$" },
-    float       = true,
-    center      = true,
-    size        = { 1400, 850 },
-    border_size = 0,
-})
-
--- ── GeForce NOW ──────────────────────────────────────────────────────────────
-hl.window_rule({
-    match                = { class = "^([Gg]e[Ff]orce.*|geforcenow-electron)$" },
-    opacity              = "1.0 override 1.0 override",
-    no_blur              = true,
-    no_shadow            = true,
-    idle_inhibit         = "focus",
-    render_unfocused     = true,
-    no_shortcuts_inhibit = true,
-})
-
-hl.window_rule({
-    match                = { class = "^([Gg]e[Ff]orce.*|geforcenow-electron)$", title = "^([Gg]e[Ff]orce [Nn][Oo][Ww])$" },
-    fullscreen           = false,
-    float                = true,
-    size                 = { 1280, 820 },
-    center               = true,
-    opacity              = "1.0 override 1.0 override",
-    no_blur              = true,
-    no_shadow            = true,
-    idle_inhibit         = "focus",
-    render_unfocused     = true,
-    no_shortcuts_inhibit = true,
-})
-
-hl.window_rule({
-    match                = { class = "^([Gg]e[Ff]orce.*|geforcenow-electron)$", title = ".*(su|on) GeForce NOW.*" },
-    fullscreen           = true,
-    opacity              = "1.0 override 1.0 override",
-    no_blur              = true,
-    no_shadow            = true,
-    idle_inhibit         = "always",
-    render_unfocused     = true,
-    no_shortcuts_inhibit = true,
-})
-
--- ════════════════════════════════════════════════════════════════════════════
--- XWAYLAND DRAG FIX
--- ════════════════════════════════════════════════════════════════════════════
-hl.window_rule({
-    name  = "fix-xwayland-drags",
-    match = {
+    name     = "fix-xwayland-drags",
+    match    = {
         class      = "^$",
         title      = "^$",
         xwayland   = true,
@@ -259,6 +56,135 @@ hl.window_rule({
         pin        = false,
     },
     no_focus = true,
+})
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- DIALOG E FINESTRE MODALI
+-- ════════════════════════════════════════════════════════════════════════════
+
+-- Qualsiasi finestra riconosciuta nativamente come modale (Wayland/XWayland)
+float_centered("modal-windows", { modal = true })
+
+-- Fallback per dialog che non dichiarano il flag modal (app legacy / XWayland)
+float_centered("dialog-titles", {
+    title = "^(Open File|Open Folder|Save As|Save File|Salva come|Apri|Preferences|Settings|Impostazioni|Print|Stampa|Alert|Confirm|Error|Warning|About|Find|Search).*$",
+})
+
+-- Dialog specifici di Firefox Developer Edition
+float_centered("firefox-dialogs", {
+    class = "^firefox-developer-edition$",
+    title = "^(Opening|Save|Salva|Enter name|Alert|Confirm|Print|About Mozilla).*$",
+})
+
+-- Finestre secondarie / sessioni di AnyDesk
+float_centered("anydesk-secondary", {
+    class = "^([Aa]nydesk)$",
+    title = "negative:^(AnyDesk)$",
+})
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- SISTEMA E UTILITY FLOATING
+-- ════════════════════════════════════════════════════════════════════════════
+
+float_centered("polkit-agent",          { class = "^(hyprpolkitagent|org\\.hyprland\\.hyprpolkitagent)$" })
+float_centered("pavucontrol",           { class = "^(pavucontrol|org\\.pulseaudio\\.pavucontrol)$" }, { size = { 820, 560 } })
+float_centered("fly-foot-write-init",   { initial_title = "^(fly-foot-write)$" },  { size = { 858, 534 } })
+float_centered("fly-foot-write",        { title = "^(fly-foot-write)$" },          { size = { 858, 534 } })
+float_centered("fly-kitty-init",        { initial_title = "^(fly-kitty)$" },       { size = { 900, 600 } })
+float_centered("fly-kitty",             { title = "^(fly-kitty)$" },               { size = { 900, 600 } })
+float_centered("fly-foot-tiled-init",   { initial_title = "^(fly-foot-tiled)$" },  { size = { 900, 600 } })
+float_centered("fly-foot-tiled",        { title = "^(fly-foot-tiled)$" },          { size = { 900, 600 } })
+float_centered("fly-foot-info-class",   { class = "^(fly-foot-info)$" },           { size = { 858, 534 } })
+float_centered("fly-kitty-info",        { class = "^(fly-kitty-info)$" },          { size = { 660, 360 } })
+
+-- fly-foot-info (foot pinned in alto a destra)
+hl.window_rule({
+    name  = "fly-foot-info-pinned",
+    match = { initial_class = "^(foot)$", initial_title = "^(fly-foot-info)$" },
+    float = true,
+    pin   = true,
+    size  = { 900, 600 },
+    move  = { "45%", "8%" },
+})
+
+-- Kitty posizionato su workspace 2
+hl.window_rule({
+    name  = "kitty-ws2",
+    match = { class = "^(kitty)$", workspace = "2" },
+    float = true,
+    size  = { 700, 450 },
+    move  = { 864, 80 },
+})
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- APPLICAZIONI SPECIFICHE & MEDIA (100% opache)
+-- ════════════════════════════════════════════════════════════════════════════
+
+-- Forza opacità piena (1.0) per browser, player video e visualizzatori documenti
+hl.window_rule({
+    name    = "opaque-apps",
+    match   = { class = "^(firefox-developer-edition|firefox|librewolf|chromium|brave-browser|mpv|haruna|[Aa]tril)$" },
+    opacity = OPAQUE,
+})
+
+-- Apostrophe (Editor Markdown: opaco e senza blur)
+hl.window_rule({
+    name    = "apostrophe",
+    match   = { class = "^(org\\.gnome\\.gitlab\\.somas\\.Apostrophe)$" },
+    opacity = OPAQUE,
+    no_blur = true,
+})
+
+-- Dirette Streaming (MPV floating PIP in alto a destra: Sky TG24, Telemia, Bugalalla)
+hl.window_rule({
+    name      = "mpv-pip",
+    match     = { class = "^(mpv-pip)$" },
+    float     = true,
+    size      = { 480, 270 },
+    move      = { 1100, 48 },
+    opacity   = OPAQUE,
+    no_blur   = true,
+    no_shadow = true,
+})
+
+-- AnyDesk (base comune + finestra principale floating)
+hl.window_rule({
+    name                 = "anydesk-base",
+    match                = { class = "^([Aa]nydesk)$" },
+    opacity              = OPAQUE,
+    no_shortcuts_inhibit = true,
+})
+
+float_centered("anydesk-main", { class = "^([Aa]nydesk)$", title = "^(AnyDesk)$" }, {
+    size        = { 1400, 850 },
+    border_size = 0,
+})
+
+-- ── GeForce NOW (regole cumulative: base -> launcher / sessione di gioco) ────
+hl.window_rule({
+    name                 = "geforcenow-base",
+    match                = { class = GEFORCE_CLASS },
+    opacity              = OPAQUE,
+    no_blur              = true,
+    no_shadow            = true,
+    idle_inhibit         = "focus",
+    render_unfocused     = true,
+    no_shortcuts_inhibit = true,
+})
+
+float_centered("geforcenow-launcher", {
+    class = GEFORCE_CLASS,
+    title = "^([Gg]e[Ff]orce [Nn][Oo][Ww])$",
+}, {
+    fullscreen = false,
+    size       = { 1280, 820 },
+})
+
+hl.window_rule({
+    name         = "geforcenow-stream",
+    match        = { class = GEFORCE_CLASS, title = ".*(su|on) GeForce NOW.*" },
+    fullscreen   = true,
+    idle_inhibit = "always",
 })
 
 -- ════════════════════════════════════════════════════════════════════════════

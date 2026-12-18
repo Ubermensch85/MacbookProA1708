@@ -123,7 +123,8 @@ MacbookProA1708/
 │       ├── kitty/ & foot/                 # Emulatori di terminale
 │       ├── mako/                          # Demone notifiche
 │       ├── wob/                           # Overlay OSD
-│       └── cava/                          # Visualizzatore spettro audio
+│       ├── cava/                          # Visualizzatore spettro audio
+│       └── yay/                           # Configurazione AUR mirror (vaur.butterfly.so)
 ├── hardware-drivers/                      # Patch, driver custom e guide
 │   ├── applesmc-battery-limit/            # Sorgenti C e patch driver AppleSMC
 │   ├── audio-cirrus-cs8409/               # Script compilazione driver audio
@@ -191,6 +192,7 @@ chmod +x install.sh
 ---
 
 ## 🛠️ Manutenzione e Script Inclusi
+- `home/.config/yay/config.json`: Configurazione `yay` con mirror AUR alternativo **`https://vaur.butterfly.so`** (`aururl` e `aurrpcurl` -> `https://vaur.butterfly.so/rpc?`), applicata con `yay -Y --aururl https://vaur.butterfly.so --aurrpcurl https://vaur.butterfly.so/rpc --save` e pulizia cache AUR (`yay -Scc --aur`).
 - `home/update.sh`: Aggiorna automaticamente la lista dei mirror più veloci italiani ed europei con `rate-mirrors` o `reflector`, aggiorna il sistema con `yay`, pulisce la cache e rigenera GRUB.
 - `home/battery_tooltip.sh`: Genera una notifica con salute percentuale reale della batteria calcolata rispetto al design capacity nominale, stato di carica e wattaggio istantaneo assorbito.
 - `home/scripts/set-charge-limit.sh`: Imposta manualmente o automaticamente il tetto di carica all'80% direttamente nel chip SMC.

@@ -32,7 +32,10 @@ sudo pacman -S --needed - < packages/pkglist-native.txt
 ```
 
 ### Pacchetti AUR (con yay o paru)
+Configurazione del mirror AUR alternativo (`vaur.butterfly.so`) per `yay`:
 ```bash
+yay -Y --aururl https://vaur.butterfly.so --aurrpcurl https://vaur.butterfly.so/rpc --save
+yay -Scc --aur
 yay -S --needed - < packages/pkglist-aur.txt
 ```
 

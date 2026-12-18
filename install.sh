@@ -104,7 +104,7 @@ chmod +x "$HOME/.local/bin/"* 2>/dev/null || true
 cp -rp "$BASEDIR/home/.local/share/icc/"* "$HOME/.local/share/icc/"
 
 # .config
-for app in hypr waybar rofi kitty foot mako wob cava; do
+for app in hypr waybar rofi kitty foot mako wob cava yay; do
     if [ -d "$BASEDIR/home/.config/$app" ]; then
         mkdir -p "$HOME/.config/$app"
         cp -rp "$BASEDIR/home/.config/$app/"* "$HOME/.config/$app/"

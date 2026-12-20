@@ -170,7 +170,8 @@
         "interval": 5,
         "format": "{}",
         "tooltip": true,
-        "on-click": "networkmanager_dmenu"
+        "on-click": "networkmanager_dmenu",
+        "on-click-right": "nm-connection-editor"
     },
 
     "tray": {

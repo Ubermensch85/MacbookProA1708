@@ -77,9 +77,9 @@ Questo repository contiene:
 - **Trackpad**: Gesture nativa a **3 dita** (swipe orizzontale tra workspace stile macOS) in `hyprland.lua`.
 - **Lid Switch (Clamshell Ibrido)**: `HandleLidSwitch=ignore` in `etc/systemd/logind.conf.d/10-lid.conf` (evita il freeze al resume S3 `deep` dell'A1708). In `binds.lua`, alla chiusura del coperchio disattiva `eDP-1` (vero clamshell che libera CRTC/GPU) se è collegato un monitor esterno, altrimenti spegne il pannello via DPMS; spegne/riaccende sempre `spi::kbd_backlight` e alla riapertura ripristina `eDP-1` (`hyprctl reload` se disabilitato, `dpms on` altrimenti).
 
-### 7. ⚡ Prestazioni, Ventole & Scheduler `sched_ext`
-- **TLP (`etc/tlp.conf`)**: Su presa AC (`PRF`) CPU sbloccata al **100%** (3.6 GHz Turbo, `EPP=performance`) e GPU Iris Plus 640 a **1000 MHz**; a batteria (`BAL`) `CPU_MAX_PERF=75` (race-to-idle senza Turbo).
-- **Ventole (`etc/mbpfan.conf`)**: Curva progressiva e reattiva (`min_fan1_speed=1200`, `max_fan1_speed=7200`, `low_temp=50`, `high_temp=62`, `max_temp=84`, `polling_interval=1`) affiancata da `thermald --adaptive`.
+### 7. ⚡ Prestazioni, Ventole, Thermald & Scheduler `sched_ext`
+- **TLP (`etc/tlp.conf`)**: Su presa AC (`PRF`) CPU sbloccata al **100%** (3.6 GHz Turbo con `EPP=balance_performance` + `CPU_HWP_DYN_BOOST=1`: massimo boost istantaneo sotto carico ma idle/navigazione sotto i 62°C) e GPU Iris Plus 640 a **1000 MHz**; a batteria (`BAL`) `CPU_MAX_PERF=75` (race-to-idle senza Turbo).
+- **Ventole & Thermald (`etc/mbpfan.conf`, `etc/thermald/thermal-conf.xml`)**: Pipeline termica coordinata senza sovrapposizioni: `mbpfan` gestisce il raffreddamento attivo tra **50°C** (1200 RPM), **62°C** (rampa progressiva) e **84°C** (7200 RPM max, `polling_interval=1`); `thermald --adaptive` (con `ProductName=MacBookPro14,1`, `Preference=PERFORMANCE`) interviene in modo passivo (RAPL → `intel_pstate` → `intel_powerclamp`) solo **≥ 85°C**, lasciando alla ventola pieno margine senza strozzare prematuramente la CPU.
 - **Scheduler (`etc/default/scx`)**: **`scx_lavd --autopilot`** (`scx-scheds` via `scx.service`) per massima fluidità di Hyprland, PipeWire e input sul dual-core 4-thread anche sotto carico pesante.
 - **Sistema**: NTP attivo (`systemd-timesyncd`), partizione EFI `/boot` in `noauto,x-systemd.automount` (`etc/fstab`, salta `fsck.vfat` al boot), cache Firefox in `tmpfs` 512 MB (`384 MB` max in `user.js`), `sysctl` no-swap (`etc/sysctl.d/99-memory-noswap.conf`), `journald` limitato a `200M` (`etc/systemd/journald.conf.d/00-size.conf`).
 

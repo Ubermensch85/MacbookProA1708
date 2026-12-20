@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+  /etc/thermald/thermal-conf.xml — MacBook Pro A1708 (MacBookPro14,1, i5-7360U)
+  Coordinato con TLP (balance_performance + HWP dyn boost) e mbpfan (50/62/84°C):
+    - 50–84°C: raffreddamento attivo affidato a mbpfan (1200 -> 7200 RPM), zero throttling
+    - >= 85°C: intervento passivo thermald (rapl_controller -> intel_pstate -> intel_powerclamp)
+               ben prima di TjMax (100°C)
+-->
+<ThermalConfiguration>
+  <Platform>
+    <Name>MacBook Pro A1708</Name>
+    <ProductName>MacBookPro14,1</ProductName>
+    <Preference>PERFORMANCE</Preference>
+    <ThermalZones>
+      <ThermalZone>
+        <Type>cpu</Type>
+        <TripPoints>
+          <TripPoint>
+            <Temperature>85000</Temperature>
+            <type>passive</type>
+          </TripPoint>
+        </TripPoints>
+      </ThermalZone>
+    </ThermalZones>
+  </Platform>
+</ThermalConfiguration>

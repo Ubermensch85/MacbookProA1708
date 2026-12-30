@@ -99,7 +99,8 @@ end, { locked = true })
 
 -- Riapertura: riattiva eDP-1 via API Lua senza ricaricare l'intera config (preserva 10-bit P3)
 hl.bind("switch:off:Lid Switch", function()
-    if not hl.get_monitor("eDP-1") then
+    local edp = hl.get_monitor("eDP-1")
+    if not edp or not edp.enabled then
         monitors.enable_laptop()
     else
         hl.dispatch(hl.dsp.dpms({ action = "on", monitor = "eDP-1" }))

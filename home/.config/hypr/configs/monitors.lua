@@ -10,6 +10,7 @@ local M = {}
 -- Pannello interno Retina Display P3 10-bit (profilo EDID / wide color nativo)
 M.laptop = {
     output              = "eDP-1",
+    disabled            = false,
     mode                = "2560x1600@60",
     position            = "0x0",
     scale               = 1.6,

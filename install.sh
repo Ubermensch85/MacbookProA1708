@@ -109,8 +109,14 @@ if [ -d "$BASEDIR/home/.local/share/zsh/site-functions" ]; then
     cp -p "$BASEDIR/home/.local/share/zsh/site-functions/"* "$HOME/.local/share/zsh/site-functions/"
 fi
 
+# Client Samba utente (SMB2/3, cifratura SMB3, TCP_NODELAY per GVFS-SMB)
+if [ -f "$BASEDIR/home/.smb/smb.conf" ]; then
+    mkdir -p "$HOME/.smb"
+    cp -p "$BASEDIR/home/.smb/smb.conf" "$HOME/.smb/smb.conf"
+fi
+
 # .config
-for app in hypr waybar rofi kitty foot mako wob cava yay; do
+for app in hypr waybar rofi kitty foot mako wob cava yay gtk-3.0; do
     if [ -d "$BASEDIR/home/.config/$app" ]; then
         mkdir -p "$HOME/.config/$app"
         cp -rp "$BASEDIR/home/.config/$app/"* "$HOME/.config/$app/"

@@ -103,6 +103,12 @@ chmod +x "$HOME/.local/bin/"* 2>/dev/null || true
 # Profili colore ICC
 cp -rp "$BASEDIR/home/.local/share/icc/"* "$HOME/.local/share/icc/"
 
+# Zsh custom completions (es. override _openssl per OpenSSL 4.1+)
+if [ -d "$BASEDIR/home/.local/share/zsh/site-functions" ]; then
+    mkdir -p "$HOME/.local/share/zsh/site-functions"
+    cp -p "$BASEDIR/home/.local/share/zsh/site-functions/"* "$HOME/.local/share/zsh/site-functions/"
+fi
+
 # .config
 for app in hypr waybar rofi kitty foot mako wob cava yay; do
     if [ -d "$BASEDIR/home/.config/$app" ]; then

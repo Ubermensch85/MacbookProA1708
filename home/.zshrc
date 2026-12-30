@@ -53,6 +53,7 @@ setopt hist_reduce_blanks   # Normalizza spazi superflui
 setopt hist_verify          # Mostra il comando espanso prima di eseguirlo
 
 # ── 3) Completamento (compinit con cache giornaliera zero-fork) ──────────────
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 zmodload zsh/complist
 zmodload -F zsh/stat b:zstat
 zmodload zsh/datetime
